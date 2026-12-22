@@ -113,6 +113,21 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 page.get_by_role("button", name="Overview", exact=True).click()
                 assert page.locator("body").evaluate("e=>e.scrollWidth") <= 391, "Mobile page overflows"
+                page.locator('[data-view="change-password"]').click()
+                form = page.locator("#password-form")
+                form.locator("[name=current]").fill("browser-pass-123")
+                form.locator("[name=password]").fill("updated-pass-456")
+                form.locator("[name=confirm]").fill("mismatch")
+                form.locator("button").click()
+                page.get_by_text("New passwords do not match.").wait_for()
+                form.locator("[name=confirm]").fill("updated-pass-456")
+                form.locator("button").click()
+                page.get_by_text("Password changed. Sign in with your new password.").wait_for()
+                page.locator("#login input[name=username]").fill("browser_user")
+                page.locator("#login input[name=password]").fill("updated-pass-456")
+                page.locator("#login button").click()
+                page.get_by_text("Engineering capabilities", exact=True).wait_for()
+                assert not errors, errors
                 browser.close()
             print(
                 "Browser smoke passed: login, navigation, queued report, report open, evidence search, mobile width."

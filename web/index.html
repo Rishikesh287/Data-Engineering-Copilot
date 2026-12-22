@@ -180,15 +180,18 @@
 <div id="report-detail"></div>
 </section>
 
-<section id="members" class="view" hidden>
+<section id="change-password" class="view" hidden>
 <div class="panel">
-<details><summary>Change my password</summary>
+<p>Changing your password signs you out of DEC on all devices.</p>
 <form id="password-form">
 <label>Current password<input name="current" type="password" autocomplete="current-password" required></label>
-
-<label>New password<input name="password" type="password" autocomplete="new-password" required></label><small id="policy"></small>
+<label>New password<input name="password" type="password" autocomplete="new-password" aria-describedby="policy" required></label><small id="policy"></small>
+<label>Confirm new password<input name="confirm" type="password" autocomplete="new-password" required></label>
 <button>Change password and sign out</button>
-</form></details></div>
+</form></div>
+</section>
+<section id="members" class="view" hidden>
+<button id="password-shortcut" class="secondary">Change my password</button>
 <div class="panel">
 <h2>Project permissions</h2>
 <form id="grant">

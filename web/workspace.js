@@ -63,6 +63,9 @@ const groups = [
     ["connections", "Connections", "⚯"],
     ["reports", "Jobs & Reports", "▥"],
     ["members", "Access & Audit", "⚿"]
+  ]],
+  ["Account", [
+    ["change-password", "Change Password", "⚿"]
   ]]
 ];
 const titles = {
@@ -87,6 +90,7 @@ for (const [label, items] of groups) {
 }
 
 function show(view) {
+  if (current === "change-password") $("password-form").reset();
   current = view;
   document.querySelectorAll(".view").forEach(n => n.hidden = n.id !== view);
   document.querySelectorAll(".nav").forEach(n => {
@@ -484,9 +488,17 @@ function present(card, result) {
   raw.append(el("summary", "Full report"), el("pre", JSON.stringify(result, null, 2), "json"));
   card.append(raw)
 }
+$("password-shortcut").onclick = run(() => show("change-password"));
+if (sessionStorage.getItem("dec-password-changed")) {
+  sessionStorage.removeItem("dec-password-changed");
+  notice("Password changed. Sign in with your new password.")
+}
 $("password-form").onsubmit = run(async e => {
   const body = Object.fromEntries(new FormData(e.target)),
     p = body.password;
+  if (p !== body.confirm) throw Error("New passwords do not match.");
+  if (p === body.current) throw Error("Choose a different password.");
+  delete body.confirm;
   if ([...p].length < preferences.minimum || [...p].length > preferences.maximum || !/[a-zA-Z]/.test(
     p) || !/[0-9]/.test(p) || (preferences.strong && (!/[A-Z]/.test(p) || !/[a-z]/.test(p) || !
       /[^a-zA-Z0-9 ]/.test(p)))) throw Error($("policy").textContent);
@@ -495,6 +507,7 @@ $("password-form").onsubmit = run(async e => {
     body
   });
   sessionStorage.removeItem("dec-token");
+  sessionStorage.setItem("dec-password-changed", "1");
   location.reload()
 });
 
