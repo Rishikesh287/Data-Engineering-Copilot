@@ -4,6 +4,8 @@
 
 See the [Windows PowerShell command guide](docs/RUN_COMMANDS.md) for daily startup, first-time setup, accounts, LLM and MCP configuration, evaluation, Docker and troubleshooting.
 
+See the [Git command guide](docs/GIT_COMMANDS.md) for staging, committing, pushing to GitHub and resolving common Git issues.
+
 DEC is a Phase 5 reference application for reading specifications, generating draft Spark SQL tests, comparing mappings, reconciling extracts, and reviewing Databricks SQL. Local knowledge answers quote indexed evidence. The application never runs document code or generated SQL. Use fictional or authorized nonsensitive files only. This independent implementation credits the EDIS learning case for inspiration.
 
 ## Phase 5 evaluation and governance
