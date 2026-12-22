@@ -1,0 +1,18 @@
+[project]
+name = "data-engineering-copilot"
+version = "0.2.0"
+description = "DEC — Data Engineering Copilot"
+requires-python = ">=3.12"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["dec*", "web"]
+
+[tool.setuptools.package-data]
+web = ["*.html", "*.svg", "*.js", "*.css"]
+
+[tool.ruff]
+line-length = 105

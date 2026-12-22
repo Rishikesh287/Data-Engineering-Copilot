@@ -1,0 +1,4 @@
+-r requirements-enterprise.txt
+pip-audit>=2.8,<3
+bandit>=1.8,<2
+playwright>=1.50,<2

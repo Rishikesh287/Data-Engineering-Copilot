@@ -1,0 +1,21 @@
+name: DEC CI
+on:
+  push:
+  pull_request:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-eng fonts-dejavu-core
+      - run: pip install -r requirements-dev.txt
+      - run: python -m compileall -q dec
+      - run: python -m unittest discover -s tests -v
+      - run: node --check web/app.js
+      - run: node --check web/workspace.js
+      - run: pip-audit -r requirements-enterprise.txt
+      - run: bandit -r dec -ll -ii
+      - run: docker build -t dec:ci .

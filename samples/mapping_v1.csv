@@ -1,0 +1,5 @@
+source_table,source_column,target_table,target_column,data_type,nullable,primary_key,transformation
+erp.customer,customer_id,lakehouse.gold.customer,customer_id,BIGINT,no,yes,direct
+erp.customer,customer_name,lakehouse.gold.customer,customer_name,STRING,no,no,TRIM source name
+erp.customer,country,lakehouse.gold.customer,country,STRING,yes,no,direct
+erp.customer,credit_limit,lakehouse.gold.customer,credit_limit,"DECIMAL(18,2)",yes,no,direct

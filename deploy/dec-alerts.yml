@@ -1,0 +1,17 @@
+groups:
+  - name: dec
+    rules:
+      - alert: DECUnavailable
+        expr: up{job="dec"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "DEC metrics endpoint unavailable"
+      - alert: DECJobBacklog
+        expr: dec_jobs{state="queued"} > 20
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "DEC job backlog needs investigation"

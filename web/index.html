@@ -1,0 +1,204 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEC — Data Engineering Copilot</title>
+<link rel="icon" href="/static/dec.svg">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script>
+<script defer src="/static/workspace.js"></script></head>
+<body>
+<div class="shell">
+
+<aside>
+<div class="brand"><img src="/static/dec.svg" width="44" height="44" alt="">
+<div><strong>DEC</strong><small>Data Engineering Copilot</small></div></div>
+<div id="signed-nav" hidden>
+<label for="project">Project workspace</label><select id="project"></select>
+<button id="new-project" class="secondary full">+ New workspace</button>
+<nav id="navigation" aria-label="Workspace"></nav></div>
+<div class="bottom"><span id="identity"></span>
+<button id="logout" class="secondary" hidden>Sign out</button></div>
+</aside>
+
+<main>
+<div id="notice" role="status" hidden></div>
+
+<section id="login-view" class="login"><img src="/static/dec.svg" width="54" height="54" alt="">
+<h1>DEC</h1>
+<h2>Data Engineering Copilot</h2>
+<p>Your intelligent companion for everyday data engineering.</p>
+<form id="login">
+<label>Username<input name="username" autocomplete="username" required></label>
+<label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<button type="submit">Sign in</button>
+</form><small>Initialize local demo accounts with <code>python -m dec.cli demo</code>.</small>
+</section>
+
+<div id="workspace" hidden>
+
+<header>
+<div>
+<div class="eyebrow" id="role"></div>
+<h1 id="heading">Overview</h1></div>
+<button id="refresh" class="secondary">Refresh</button></header>
+
+<section id="overview" class="view">
+<p class="lead">Your intelligent companion for everyday data engineering.</p>
+<div class="stats"><article><small>Documents</small><strong id="stat-docs">0</strong></article><article><small>Reports</small><strong id="stat-reports">0</strong></article><article><small>Pending review</small><strong id="stat-pending">0</strong></article></div>
+<h2>Engineering capabilities</h2>
+<div class="tiles" id="tiles"></div>
+</section>
+
+
+<section class="view" id="ingestion" hidden>
+
+<div class="panel">
+<p>Use only authorized documents. SQL and Python are read as text. Maximum 12 MiB per file.</p>
+
+<form id="upload">
+
+<label>Category<select id="category" name="category"></select></label>
+
+<label>Version<input name="revision" maxlength="80" placeholder="Automatic"></label>
+
+<label id="drop">Drop files here or browse<input type="file" name="file" id="files" multiple accept=".pdf,.docx,.xlsx,.csv,.sql,.py,.txt,.md" required></label>
+
+<button>Upload &amp; parse</button>
+</form></div>
+
+<div class="panel">
+<h2>Workspace uploads folder</h2>
+<p>Copy files directly into this folder on the server. Scanning uses the category and version above.</p><pre class="json" id="folder"></pre>
+
+<button id="scan">Scan &amp; Ingest Documents</button></div>
+
+<div id="outcomes" aria-live="polite"></div>
+<button data-go="library" class="secondary">Open library</button>
+</section>
+
+<section id="library" class="view" hidden>
+
+<div class="actions">
+<button data-go="ingestion">Ingest documents</button>
+<button data-go="analysis" class="secondary">Document Analysis</button></div>
+
+<div class="panel">
+<label>Search<input type="search" id="search" placeholder="File name or version"></label>
+<label>Category<select id="filter"></select></label></div>
+
+<div id="docs-list"></div>
+<div id="preview"></div>
+</section>
+
+<section id="governance" class="view" hidden>
+<p>Owner access only. Run the fictional Rebate Management benchmark in an isolated local workspace.</p>
+<div id="evaluation-data"></div>
+</section>
+<section id="connections" class="view" hidden>
+<div class="panel">
+<h2>MCP Tools</h2>
+<p id="mcp-status" role="status"></p>
+<div class="actions" id="mcp-actions"></div>
+<p id="agent-status" class="muted"></p>
+<div id="mcp-discovery"></div>
+</div>
+<div class="panel">
+<h2>Azure DevOps · Read only</h2>
+
+<form id="azure">
+<label>Source<select name="mode"><option value="sample">Local samples</option><option value="live">Configured Azure repository</option></select></label>
+
+<label>Organization<input name="organization"></label>
+<label>Project<input name="project"></label>
+<label>Repository<input name="repository"></label>
+<label>Branch<input name="branch" value="main" required></label>
+<label>SQL file or folder<input name="path" value="/" required></label>
+
+<p>Live access requires owner permissions and a configured server credential. Local samples include /rebates.sql and /discounts.sql.</p>
+
+<div class="actions">
+<button class="secondary" value="test">Test connection</button>
+<button value="import">Import SQL</button></div>
+</form>
+<div id="azure-list"></div>
+
+<button data-go="sql_review" class="secondary">Open SQL Optimizer</button></div>
+</section>
+
+<section id="chat" class="view" hidden>
+<div class="panel">
+<h2>Ask your knowledge base</h2>
+<button id="new-chat" class="secondary" type="button">New chat</button>
+<p class="muted">Responses use scoped evidence. Hosted models are disabled by default; local extractive mode returns relevant excerpts.</p>
+<form id="ask">
+<label>Answer mode<select name="mode"><option value="ai">AI-enhanced with local fallback</option><option value="rules">Local excerpts</option></select></label>
+<details><summary>Evidence filters</summary>
+<label>Document category<select name="category" id="ask-category"><option value="">All categories</option></select></label>
+<label>Revision<input name="revision" placeholder="Current" maxlength="80"></label>
+<label>Maximum sources<input name="top_k" type="number" min="1" max="30" placeholder="Default"></label>
+</details>
+<label>Question<textarea name="question" placeholder="What is the target table for customer data?" required maxlength="2000"></textarea></label>
+<button>Search & answer</button>
+</form></div>
+<div id="answer"></div>
+</section>
+
+
+<template id="workflow">
+<section class="view" hidden>
+<div class="panel">
+<p class="description"></p>
+
+<form>
+<label>Input document<select name="first" required></select></label>
+
+<label hidden>Updated or target document<select name="second"></select></label>
+
+<label hidden>Reconciliation keys (comma-separated)<input name="keys" placeholder="customer_id"></label>
+
+<label hidden>Optional mapping for type checks<select name="mapping"></select></label>
+
+<details hidden><summary>Enabled SQL checks</summary>
+<div class="rules"></div></details>
+
+<label hidden>Revising report<input name="prior" readonly></label>
+
+<button>Generate draft report</button>
+</form>
+
+<div class="actions">
+<button data-go="ingestion" class="secondary">Upload or scan files</button></div>
+
+<p class="muted">Drafts require independent review. DEC never executes your scripts or generated SQL.</p></div>
+
+<div class="results"></div>
+</section>
+</template>
+
+<section id="reports" class="view" hidden>
+<h2>Job queue</h2>
+<div id="jobs-list"></div>
+<h2>Reports</h2>
+<div id="report-list"></div>
+<div id="report-detail"></div>
+</section>
+
+<section id="members" class="view" hidden>
+<div class="panel">
+<details><summary>Change my password</summary>
+<form id="password-form">
+<label>Current password<input name="current" type="password" autocomplete="current-password" required></label>
+
+<label>New password<input name="password" type="password" autocomplete="new-password" required></label><small id="policy"></small>
+<button>Change password and sign out</button>
+</form></details></div>
+<div class="panel">
+<h2>Project permissions</h2>
+<form id="grant">
+<label>Existing username<input name="username" required></label>
+<label>Role<select name="role"><option>engineer</option><option>reviewer</option><option>viewer</option></select></label>
+<button>Grant access</button>
+</form>
+<div id="members-list"></div></div>
+<h2>Recent audit events</h2>
+<div id="audit-list"></div>
+</section>
+</div>
+</main></div></body></html>
