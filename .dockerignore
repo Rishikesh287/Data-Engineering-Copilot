@@ -12,6 +12,7 @@ test-results.txt
 vectors
 chroma
 .uv-cache
+site/
 
 # DEC local artifacts
 *.log

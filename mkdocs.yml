@@ -1,0 +1,61 @@
+site_name: DEC · Data Engineering Copilot
+dev_addr: 127.0.0.1:8000
+docs_dir: docs
+watch:
+  - readme.md
+  - samples/migration_spec.md
+hooks:
+  - scripts/docs_site.py
+theme:
+  name: material
+  font: false
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+plugins:
+  - search
+markdown_extensions:
+  - tables
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Overview: index.md
+  - Getting started:
+      - Run DEC: RUN_COMMANDS.md
+      - Git commands: GIT_COMMANDS.md
+      - Synthetic migration example: migration_spec.md
+  - Design:
+      - Architecture: ARCHITECTURE.md
+      - Roadmap: IMPLEMENTATION_ROADMAP.md
+      - Gap matrix: GAP_MATRIX.md
+  - Phase 1 · Foundations:
+      - Code walkthrough: PHASE1_CODE_WALKTHROUGH.md
+      - Delivery and acceptance: PHASE1_DELIVERY.md
+  - Phase 2 · AI and retrieval:
+      - Code walkthrough: PHASE2_CODE_WALKTHROUGH.md
+      - Interview guide: PHASE2_INTERVIEW_WALKTHROUGH.md
+  - Phase 3 · LangGraph:
+      - Code walkthrough: PHASE3_CODE_WALKTHROUGH.md
+      - Interview guide: PHASE3_INTERVIEW_WALKTHROUGH.md
+  - Phase 4 · Investigation and MCP:
+      - Code walkthrough: PHASE4_CODE_WALKTHROUGH.md
+      - Interview guide: PHASE4_INTERVIEW_WALKTHROUGH.md
+  - Phase 5 · Evaluation and governance:
+      - Code walkthrough: PHASE5_CODE_WALKTHROUGH.md
+      - Evaluation framework: AI_EVALUATION_FRAMEWORK.md
+      - AI guardrails: AI_GUARDRAILS.md
+      - Security and governance: SECURITY_AND_GOVERNANCE.md

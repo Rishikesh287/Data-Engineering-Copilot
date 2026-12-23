@@ -2,6 +2,29 @@
 
 **Your intelligent companion for everyday data engineering.**
 
+## Local documentation
+
+Install uv and run these commands from the repository root. The first command
+installs Python if needed. The second fetches the docs dependencies into an
+isolated environment and starts MkDocs Material.
+
+```powershell
+uv python install 3.12
+uv run --no-project --isolated --python 3.12 --with-requirements requirements-docs.txt mkdocs serve
+```
+
+Open [the local docs](http://127.0.0.1:8000/) and stop with Ctrl+C. No DEC
+installation, API, worker, database, credentials or workspace is required.
+Replace `serve` with `build --strict` to check links and generate `site/`.
+
+Keep the server on loopback. The site and search index include this README,
+the synthetic migration example and the Markdown guides named in `mkdocs.yml`.
+Keep private content out of these files. Source links open GitHub.
+Material loads Mermaid from `unpkg.com` in the browser, so diagrams need
+access to that CDN.
+
+## Application overview
+
 See the [Windows PowerShell command guide](docs/RUN_COMMANDS.md) for daily startup, first-time setup, accounts, LLM and MCP configuration, evaluation, Docker and troubleshooting.
 
 See the [Git command guide](docs/GIT_COMMANDS.md) for staging, committing, pushing to GitHub and resolving common Git issues.

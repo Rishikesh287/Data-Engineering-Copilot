@@ -22,6 +22,7 @@ credential*.txt
 chroma/
 vectors/
 .uv-cache/
+/site/
 
 # DEC local artifacts
 *.log
