@@ -1,7 +1,7 @@
 import json
 
-from dec.core.security import redact
-from dec.models.ai import Answer, Investigation, Review, Tests
+from dec.core.security import injection, redact
+from dec.models.ai import Answer, Citation, Investigation, Review, Tests
 
 PROMPTS = {
     "reconcile": (
@@ -54,3 +54,17 @@ def messages(task, request, evidence, findings):
         {"role": "system", "content": system},
         {"role": "user", "content": json.dumps(sanitize(data), ensure_ascii=False)},
     ]
+
+
+def prepare_prompt(task, request, hits, findings=None):
+    # The workflow and generate() use the matching passages (hits) to build the prompt.
+    # Return None to skip the LLM call if the passages are missing or the prompt looks unsafe.
+    evidence = [
+        Citation(id=h["id"], content=h["content"], location=h.get("location", "")).model_dump()
+        | {k: h[k] for k in ("filename", "revision", "document_id") if k in h}
+        for h in hits
+    ]
+    turns = messages(task, request, evidence, findings)
+    if not evidence or injection(turns[-1]["content"]):
+        return None
+    return turns
